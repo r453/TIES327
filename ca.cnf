@@ -1,0 +1,65 @@
+[ ca ]
+default_ca = ties327_ca
+
+[ ties327_ca ]
+dir               = /home/aliisa/ties327/harjoitus1/ca
+database          = $dir/index.txt
+new_certs_dir     = $dir/certs
+certificate       = $dir/ties327-ca-certificate.pem
+private_key       = $dir/private/ties327-ca-private.pem
+serial            = $dir/serial
+
+default_days      = 365
+default_md        = sha256
+unique_subject    = no
+policy            = course_policy
+copy_extensions   = copy
+
+[ course_policy ]
+commonName              = supplied
+organizationName        = supplied
+organizationalUnitName  = optional
+countryName             = optional
+stateOrProvinceName     = optional
+localityName            = optional
+emailAddress            = optional
+
+[ req ]
+default_bits        = 3072
+default_md          = sha256
+prompt              = yes
+distinguished_name  = ca_subject
+x509_extensions     = root_ca_extensions
+
+[ ca_subject ]
+commonName                 = Common Name
+organizationName           = Organization
+organizationalUnitName     = Organizational Unit
+countryName                = Country
+stateOrProvinceName        = State or Province
+localityName               = Locality
+
+[ root_ca_extensions ]
+basicConstraints       = critical, CA:true
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+
+[ signing_certificate ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+
+[ sampo_certificate ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+subjectAltName         = @sampo_names
+
+[ sampo_names ]
+DNS.1 = sampo.ties327
+DNS.2 = sampo
+IP.1  = 192.168.11.101
